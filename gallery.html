@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Archives | Collection</title>
+    <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/6122/6122588.png">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-gallery-wrapper">
+    <audio id="soul-sound" src="https://www.soundjay.com/buttons/sounds/button-20.mp3" preload="auto"></audio>
+    <div id="preloader"><img src="https://cdn-icons-png.flaticon.com/512/6122/6122588.png" class="pentagram"></div>
+    <div class="bg-layer bg-gallery" id="parallax-bg"></div>
+
+    <header class="nether-dashboard">
+        <h1 class="glow-text">THE ARCHIVES</h1>
+        <div style="color:var(--gold); margin-top: 10px;">TOTAL POWER: <span id="grand-total">0</span> SOULS</div>
+        <a href="index.html" class="portal-btn" style="margin-top:15px; padding: 8px 20px; font-size: 0.9rem;">🏰 EXIT</a>
+    </header>
+
+    <main id="archive-main">
+        <section class="collection-container">
+            <div class="slideshow-preview" id="otm-slideshow"></div>
+            <div class="collection-bar" onclick="toggleGrid('otm')">OTM COLLECTION</div>
+            <div class="internal-search-wrap" id="otm-search-box">
+                <input type="text" placeholder="Jump to Soul ID..." oninput="filterFolder('otm', this.value)">
+            </div>
+            <div id="otm-grid" class="gallery-images"></div>
+        </section>
+
+        <section class="collection-container">
+            <div class="slideshow-preview" id="cleave-slideshow"></div>
+            <div class="collection-bar" onclick="toggleGrid('cleave')">CLEAVE COLLECTION</div>
+            <div class="internal-search-wrap" id="cleave-search-box">
+                <input type="text" placeholder="Jump to Soul ID..." oninput="filterFolder('cleave', this.value)">
+            </div>
+            <div id="cleave-grid" class="gallery-images"></div>
+        </section>
+
+        <section class="collection-container">
+            <div class="slideshow-preview" id="tape-slideshow"></div>
+            <div class="collection-bar" onclick="toggleGrid('tape')">TAPE COLLECTION</div>
+            <div class="internal-search-wrap" id="tape-search-box">
+                <input type="text" placeholder="Jump to Soul ID..." oninput="filterFolder('tape', this.value)">
+            </div>
+            <div id="tape-grid" class="gallery-images"></div>
+        </section>
+
+        <section class="collection-container">
+            <div class="slideshow-preview" id="other-slideshow"></div>
+            <div class="collection-bar" onclick="toggleGrid('other')">OTHER COLLECTION</div>
+            <div class="internal-search-wrap" id="other-search-box">
+                <input type="text" placeholder="Jump to Soul ID..." oninput="filterFolder('other', this.value)">
+            </div>
+            <div id="other-grid" class="gallery-images"></div>
+        </section>
+    </main>
+
+    <div id="imageModal" class="modal" onclick="closeModal()">
+        <div class="nav-spear spear-left" onclick="event.stopPropagation(); navigateModal(-1)">
+            <span class="spear-icon">&#10094;</span>
+        </div>
+        
+        <div style="position:relative;">
+            <div class="master-seal">MASTER VERIFIED</div>
+            <img id="modalImage" class="modal-content" onclick="event.stopPropagation()">
+        </div>
+
+        <div class="nav-spear spear-right" onclick="event.stopPropagation(); navigateModal(1)">
+            <span class="spear-icon">&#10095;</span>
+        </div>
+
+        <a id="tg-dispatch" href="#" target="_blank" class="tg-btn" onclick="event.stopPropagation()">📤 DISPATCH SOUL</a>
+    </div>
+
+    <div id="secret-portal" style="position: fixed; bottom: 0; right: 0; width: 30px; height: 30px; z-index: 99999; opacity: 0;"></div>
+    <script src="script.js"></script>
+</body>
+</html>
